@@ -1,0 +1,33 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}Города — {{ block.super }}{% endblock %}
+
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'pages/css/cities.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="cities-page">
+        <h1>Список городов</h1>
+
+        <form method="get" class="city-search">
+            <input
+                type="text"
+                name="q"
+                placeholder="Введите название города"
+                value="{{ query }}"
+            >
+            <button type="submit">Поиск</button>
+        </form>
+
+        <div class="cities-grid">
+            {% for city in cities %}
+                {% include "pages/includes/city_card.html" with city=city only %}
+            {% empty %}
+                <p>Города не найдены.</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

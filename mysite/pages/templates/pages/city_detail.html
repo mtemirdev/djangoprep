@@ -1,0 +1,31 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}{{ city.name }} — {{ block.super }}{% endblock %}
+
+{% block extra_head %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'pages/css/cities.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="cities-page">
+        <div class="city-card city-detail">
+            <h1>{{ city.name }}</h1>
+
+            <p class="city-population">
+                Население: {{ city.population }} человек
+            </p>
+
+            {% if city.is_capital %}
+                <span class="capital-badge">Столица</span>
+            {% endif %}
+
+            <p>
+                <a href="{% url 'pages:city_list' %}">
+                    Вернуться к списку городов
+                </a>
+            </p>
+        </div>
+    </div>
+{% endblock %}

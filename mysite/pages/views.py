@@ -6,6 +6,7 @@ from django.http import HttpResponseNotAllowed
 from django.views.decorators.http import require_POST
 from django.http import HttpResponse, Http404
 from django.shortcuts import render
+from datetime import date
 
 MESSAGES = []   # временное хранилище, пока нет базы данных
  
@@ -41,34 +42,22 @@ def city_list(request):
         if q in city["name"].lower()
     ]
 
-    result = "<h1>Список городов</h1>"
-    result += """
-        <form method="get">
-            <input type="text" name="q" placeholder="Поиск города">
-            <button type="submit">Найти</button>
-        </form>
-    """
+    context = {
+        "cities": filtered_cities,
+        "query": q,
+    }
 
-    for city in filtered_cities:
-        result += (
-            f'<p><a href="/cities/{city["id"]}/">'
-            f'{city["name"]}</a> — '
-            f'население: {city["population"]:,}</p>'
-        )
-
-    if not filtered_cities:
-        result += "<p>Города не найдены.</p>"
-
-    return HttpResponse(result)
+    return render(request, "pages/city_list.html", context)
 
 
 # 2. Страница отдельного города
 def city_detail(request, city_id):
     for city in cities:
         if city["id"] == city_id:
-            return HttpResponse(
-                f"<h1>{city['name']}</h1>"
-                f"<p>Население: {city['population']:,}</p>"
+            return render(
+                request,
+                "pages/city_detail.html",
+                {"city": city}
             )
 
     raise Http404("Город не найден")
@@ -121,13 +110,11 @@ def feedback_done(request):
     )
 
 def product_list(request):
-    lines = ["<h1>Каталог</h1>", "<ul>"]
-    for item in PRODUCTS:
-        lines.append(
-            f'<li><a href="/products/{item["id"]}/">{item["name"]}</a></li>'
-        )
-    lines.append("</ul>")
-    return HttpResponse("".join(lines))
+    context = {
+        "title": "Каталог",
+        "products": PRODUCTS,
+    }
+    return render(request, "pages/product_list.html", context)
 
 def product_detail(request, product_id):
     for item in PRODUCTS:
@@ -154,7 +141,12 @@ def greet(request):
     return HttpResponse(f"<h1>Привет, {name}!</h1>")
 
 def home(request):
-    return HttpResponse("<h1>Главная страница</h1><p>Добро пожаловать на сайт!</p>")
+    context = {
+        "user_name": "Студент",
+        "today": date.today(),
+        "total": len(PRODUCTS),
+    }
+    return render(request, "pages/home.html", context)
 
 def about(request):
     return HttpResponse("<h1>О нас</h1><p>Мы студенты курса «Веб-программирование».</p>")

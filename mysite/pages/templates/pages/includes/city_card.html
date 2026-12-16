@@ -1,0 +1,15 @@
+<div class="city-card">
+    <h2>
+        <a href="{% url 'pages:city_detail' city.id %}">
+            {{ city.name }}
+        </a>
+    </h2>
+
+    <p class="city-population">
+        Население: {{ city.population }} человек
+    </p>
+
+    {% if city.is_capital %}
+        <span class="capital-badge">Столица</span>
+    {% endif %}
+</div>

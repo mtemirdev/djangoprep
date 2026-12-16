@@ -1,0 +1,9 @@
+{% with current=request.resolver_match.url_name %}
+<nav>
+  <a href="{% url 'pages:home' %}" {% if current == "home" %}class="active"{% endif %}>Главная</a>
+  <a href="{% url 'pages:city_list' %}"
+   {% if current == "city_list" or current == "city_detail" %}class="active"{% endif %}>
+    Города
+  </a>
+</nav>
+{% endwith %}
