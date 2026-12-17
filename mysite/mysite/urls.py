@@ -28,4 +28,6 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('pages.urls')),
+    path("catalog/", include("catalog.urls")),
+    path("cities/", include("cities.urls")),
 ]

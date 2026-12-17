@@ -1,0 +1,34 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="get">
+    <input
+        type="text"
+        name="q"
+        placeholder="Поиск города"
+        value="{{ query }}"
+    >
+    <button type="submit">Найти</button>
+</form>
+
+<ul>
+    {% for city in cities %}
+        <li>
+            <a href="{% url 'cities:detail' city.id %}">
+                {{ city.name }}
+            </a>
+            — {{ city.population }} человек
+
+            {% if city.is_capital %}
+                (Столица)
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Города не найдены.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

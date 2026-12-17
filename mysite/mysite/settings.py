@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'pages',
     'blog',
     'catalog',
+    'cities',
 ]
 
 STATIC_URL = 'static/'

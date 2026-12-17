@@ -17,6 +17,14 @@ class Product(models.Model):
         "Цена", max_digits=10, decimal_places=2
     )
 
+    old_price = models.DecimalField(
+        "Старая цена",
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True
+    )
+
     category = models.CharField(
         "Категория",
         max_length=20,

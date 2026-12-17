@@ -1,0 +1,31 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ city.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ city.name }}</h1>
+
+<p><strong>Страна:</strong> {{ city.country }}</p>
+
+<p><strong>Население:</strong> {{ city.population }}</p>
+
+<p>
+    <strong>Столица:</strong>
+    {% if city.is_capital %}
+        Да
+    {% else %}
+        Нет
+    {% endif %}
+</p>
+
+<p>
+    <strong>Год основания:</strong>
+    {{ city.founded_year|default:"Неизвестен" }}
+</p>
+
+<p><strong>Описание:</strong> {{ city.description }}</p>
+
+<a href="{% url 'cities:list' %}">
+    Вернуться к списку городов
+</a>
+{% endblock %}
